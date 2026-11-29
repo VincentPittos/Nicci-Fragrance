@@ -88,7 +88,8 @@
     var on = !!(v && v.wasPrice);
     return '<p class="price-low" data-low30' + (on ? '' : ' hidden') + '>' + (on ? lowText(v) : '') + '</p>';
   }
-  function lowText(v) { return 'Najniższa cena z 30 dni przed obniżką: ' + U.price(v.najnizsza30 || v.wasPrice); }
+  // krótko i dyskretnie (właściciel 30.11), ale czytelnie: to informacja wymagana przy obniżce
+  function lowText(v) { return 'Najniższa cena z 30 dni: ' + U.price(v.najnizsza30 || v.wasPrice); }
 
   function actionHtml(p, ml) {
     if (U.isSoldOut(p)) {
