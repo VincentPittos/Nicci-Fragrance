@@ -9,7 +9,9 @@ window.NicciKampanie = (function () {
   'use strict';
   var LISTA = [
     { id: 'black-weeks', od: '2026-11-23T00:00:00+01:00', do: '2026-11-30T00:00:00+01:00', licznik: '2026-11-30T00:00:00+01:00' },
-    { id: 'christmas', od: '2026-11-30T00:00:00+01:00', do: '2026-12-25T00:00:00+01:00', licznik: '2026-12-24T00:00:00+01:00' }
+    // aktywna: false (decyzja 119): Święta czekają na aktywację przez właściciela (lista rabatów, zestawy prezentowe);
+    // do tego czasu klienci widzą stronę bez kampanii, a podgląd działa z ?kampania=christmas
+    { id: 'christmas', od: '2026-11-30T00:00:00+01:00', do: '2026-12-25T00:00:00+01:00', licznik: '2026-12-24T00:00:00+01:00', aktywna: false }
   ];
   var q = new URLSearchParams(location.search);
   var teraz = new Date();
@@ -21,9 +23,10 @@ window.NicciKampanie = (function () {
   var wymuszona = LISTA.filter(function (x) { return x.id === q.get('kampania'); })[0];
   if (wymuszona) { k = wymuszona; faza = now < ms(k.od) ? 'przed' : 'trwa'; }
   else {
-    k = LISTA.filter(function (x) { return now >= ms(x.od) && now < ms(x.do); })[0] || null;
+    var aktywne = LISTA.filter(function (x) { return x.aktywna !== false; });
+    k = aktywne.filter(function (x) { return now >= ms(x.od) && now < ms(x.do); })[0] || null;
     if (k) faza = 'trwa';
-    else { k = LISTA.filter(function (x) { return now < ms(x.od); })[0] || null; if (k) faza = 'przed'; }
+    else { k = aktywne.filter(function (x) { return now < ms(x.od); })[0] || null; if (k) faza = 'przed'; }
   }
 
   var html = document.documentElement;
