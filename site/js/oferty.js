@@ -33,7 +33,8 @@
     christmas: {
       eyebrow: 'Oferty specjalne',
       title: 'Luksus pod choinkę',
-      lead: '−20% na wybrane perfumy i zestawy prezentowe dla niego, dla niej, dla taty i dla mamy. Prezent, który zachwyca od pierwszej nuty.',
+      // bez zestawów dla niego, dla niej, dla taty i dla mamy, dopóki nie ma ich w arkuszu (decyzja 119)
+      lead: 'Do −20% na wybrane perfumy, aż do Wigilii. Prezent, który zachwyca od pierwszej nuty.',
       timer: { przed: 'Do startu świątecznych ofert', trwa: 'Do Wigilii' },
       note: { przed: 'Start 30 listopada o północy.', trwa: 'Świąteczne ceny obowiązują do 24 grudnia.' },
       pustoTytul: { przed: 'Świąteczne oferty pojawią się 30 listopada', trwa: 'Oferty chwilowo się wyprzedały' },

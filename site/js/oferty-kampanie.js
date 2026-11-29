@@ -9,9 +9,8 @@ window.NicciKampanie = (function () {
   'use strict';
   var LISTA = [
     { id: 'black-weeks', od: '2026-11-23T00:00:00+01:00', do: '2026-11-30T00:00:00+01:00', licznik: '2026-11-30T00:00:00+01:00' },
-    // aktywna: false (decyzja 119): Święta czekają na aktywację przez właściciela (lista rabatów, zestawy prezentowe);
-    // do tego czasu klienci widzą stronę bez kampanii, a podgląd działa z ?kampania=christmas
-    { id: 'christmas', od: '2026-11-30T00:00:00+01:00', do: '2026-12-25T00:00:00+01:00', licznik: '2026-12-24T00:00:00+01:00', aktywna: false }
+    // aktywna: false wstrzymuje kampanię dla klientów (podgląd dalej działa z ?kampania=); Święta aktywne od 30.11 (decyzja 119)
+    { id: 'christmas', od: '2026-11-30T00:00:00+01:00', do: '2026-12-25T00:00:00+01:00', licznik: '2026-12-24T00:00:00+01:00' }
   ];
   var q = new URLSearchParams(location.search);
   var teraz = new Date();

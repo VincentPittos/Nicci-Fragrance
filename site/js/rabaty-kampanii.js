@@ -54,5 +54,43 @@ window.NicciRabaty = {
       // Mancera, wszystkie
       p21: { 10: 5, 20: 10 }, p22: { 10: 5, 20: 10 }, p23: { 10: 5, 20: 10 }, p24: { 10: 5, 20: 10 }, p25: { 10: 5, 20: 10 }
     }
+  }, {
+    // Święta (właściciel 30.11): ok. 40 najpopularniejszych zapachów i więcej, 10 ml −10%, 20 ml −20%, 5 ml bez rabatu
+    id: 'christmas',
+    od: '2026-11-30T00:00:00+01:00',
+    do: '2026-12-25T00:00:00+01:00',
+    rabaty: (function () {
+      var R = { 10: 10, 20: 20 };
+      return {
+        // Louis Vuitton
+        p01: R, p02: R, p03: R, p04: R, p05: R,
+        // Xerjoff
+        p06: R, p07: R, p08: R, p09: R, p10: R, p74: R,
+        // Parfums de Marly
+        p75: R, p76: R, p77: R,
+        // Maison Francis Kurkdjian
+        p42: R, p43: R, p83: R,
+        // Dior
+        p51: R, p52: R, p53: R, p54: R,
+        // Amouage
+        p15: R, p16: R, p17: R, p19: R, p20: R, p78: R,
+        // Tom Ford (Lost Cherry i Oud Wood teraz bez pojemności w sprzedaży)
+        p32: R, p33: R, p34: R, p35: R, p36: R, p37: R, p38: R, p86: R, p87: R, p88: R,
+        // Creed
+        p11: R, p12: R, p14: R, p79: R,
+        // Kilian
+        p89: R, p90: R, p91: R, p92: R, p93: R, p94: R,
+        // YSL
+        p63: R, p64: R,
+        // Versace
+        p55: R, p56: R,
+        // Hermès Terre d'Hermès Eau Intense Vétiver, Tiziana Terenzi Kirke, Essential Parfums Bois Impérial
+        p65: R, p40: R, p44: R,
+        // Sospiro Vibrato (tylko 10 ml) i Basso
+        p45: R, p85: R,
+        // Montale Chocolate Greedy, Mancera Red Tobacco
+        p29: R, p25: R
+      };
+    })()
   }]
 };

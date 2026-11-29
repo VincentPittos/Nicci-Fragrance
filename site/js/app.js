@@ -216,6 +216,11 @@
       if (teraz >= od && teraz < Date.parse(k.do)) start = od;
     });
     var okresy = (H.okresy || []).filter(function (o) { return Date.parse(o.do) > start - 30 * 86400000; });
+    // rabaty kampanii zakończonych w ciągu 30 dni przed startem (np. Black Weeks przed Świętami): cena z tamtego
+    // rabatu liczona od tej samej ceny bazowej, tak jak naliczała ją wtedy strona (withRabaty)
+    var minione = ((window.NicciRabaty || {}).kampanie || []).filter(function (k) {
+      return Date.parse(k.do) <= start && Date.parse(k.do) > start - 30 * 86400000;
+    });
     data.products.forEach(function (p) {
       var max = 0, min = 100;
       (p.variants || []).forEach(function (v) {
@@ -225,6 +230,11 @@
         okresy.forEach(function (o) {
           var c = ((o.produkty || {})[p.id] || {})[String(v.ml)];
           if (c > 0 && c * 100 < low) low = c * 100;
+        });
+        minione.forEach(function (k) {
+          var r = (k.rabaty[p.id] || {})[v.ml];
+          var c = r ? cenaRabatu(przed, r) : 0;
+          if (c > 0 && c < low) low = c;
         });
         v.cenaPrzed = przed;
         v.najnizsza30 = low;

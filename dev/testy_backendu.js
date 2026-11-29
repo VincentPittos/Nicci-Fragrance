@@ -985,9 +985,15 @@ test('rabaty Black Weeks i najniższa cena z 30 dni: rabat od obecnej ceny do 5 
   // drugie przeliczenie (katalog z pamięci sesji) daje to samo, a po końcu kampanii wraca zwykła cena
   const again = przelicz('2026-11-26T10:00:00+01:00', JSON.parse(JSON.stringify(d)));
   deq(again.products.map(v), d.products.map(v));
+  // po Black Weeks od razu Święta (decyzja 119): 10 ml −10%, 20 ml −20%, a najniższa cena z 30 dni to cena z Black Weeks
   const po = przelicz('2026-11-30T00:00:01+01:00', JSON.parse(JSON.stringify(d)));
-  deq(po.products.map(v), live().products.map(v));
-  assert.ok(po.products.every((p) => !p.promocja));
+  deq(v(po.products[0]), [[10, 80, 90, 10, 55], [20, 120, 150, 20, 75]]);
+  deq(v(po.products[1]), [[5, 120, null, null, null], [10, 190, 210, 10, 185], [20, 290, 360, 20, 270]]);
+  deq(v(po.products[2]), [[10, 110, null, null, null], [20, 170, null, null, null]], 'Mancera Lemon Line poza listą świąteczną');
+  // po Świętach bez rabatów
+  const koniec = przelicz('2026-12-25T00:00:01+01:00', JSON.parse(JSON.stringify(po)));
+  deq(koniec.products.map(v), live().products.map(v));
+  assert.ok(koniec.products.every((p) => !p.promocja));
   // tryb zgodny z wyrokiem C-330/23: procent od najniższej ceny z 30 dni, pozorne obniżki bez oznaczenia
   const z = przelicz('2026-11-23T00:00:30+01:00', live(), 'od-najnizszej-30');
   deq(v(z.products[0]), [[10, 55, 70, 21, 70], [20, 75, 130, 42, 130]]);
