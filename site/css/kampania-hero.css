@@ -147,7 +147,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
    a nie w środkowej kolumnie 90rem: na szerokich ekranach nie wchodzi na choinkę */
 .xm__inner {
   display: flex; flex-direction: column; justify-content: flex-start;
-  height: 100%; padding: clamp(3rem, 9.5vh, 6.5rem) max(var(--gutter), 4.5vw) 2rem;
+  height: 100%; padding: clamp(3rem, 13vh, 8rem) max(var(--gutter), 4.5vw) 2rem;
 }
 .xm__copy { position: relative; }
 /* ciepła poświata za napisem, jak światło kominka */
@@ -161,16 +161,18 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   font: 500 0.875rem/1.4 'Jost', sans-serif; letter-spacing: 0.32em; text-transform: uppercase;
   color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
-/* zapas w padding: gradient (background-clip: text) maluje tylko w ramce, a pętle Carattere wychodzą poza linię */
+/* zapas w padding: gradient (background-clip: text) maluje tylko w ramce, a pętle Carattere wychodzą poza linię;
+   ujemny margines trzyma lewą krawędź liter w linii z nadtytułem. Bez white-space: nowrap: zanim wczyta się
+   Carattere, zastępcza kursywa (na iPhonie szersza) przeszłaby do drugiego rzędu zamiast wyjść poza ekran. */
 .xm__title {
-  margin: 0.12em 0 0; padding: 0.05em 0.15em 0.12em 0; white-space: nowrap;
-  font: 400 clamp(5.5rem, 9vw, 9.5rem)/0.95 'Carattere', cursive;
+  margin: 0.1em 0 0 -0.2em; padding: 0.08em 0.2em 0.14em;
+  font: 400 clamp(5.5rem, 8.5vw, 9rem)/0.95 'Carattere', cursive;
   background: linear-gradient(180deg, #f7e3b5 0%, #e2b970 45%, #b98b45 72%, #ebcb8a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
 }
 .xm__lead {
-  margin: 0.7rem 0 0; max-width: 34rem; text-wrap: pretty;
+  margin: 0.7rem 0 0; max-width: 31rem; text-wrap: pretty;
   font: 500 clamp(1.25rem, 1.55vw, 1.6rem)/1.35 'Cormorant Garamond', serif;
   color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
 }
@@ -179,7 +181,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   font: 500 0.9375rem/1.4 'Jost', sans-serif; letter-spacing: 0.26em; text-transform: uppercase;
   color: #e2b970; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
-/* dwie linie zamiast łamania w środku: cena, potem zestawy */
+/* dwa krótkie rzędy bez kropki: w jednym rzędzie na laptopie wchodziłyby na wstążkę pudełka */
 .xm__promo span { display: block; }
 .xm__promo .xm__sep { display: none; }
 .xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.6rem; }
@@ -195,8 +197,9 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   .xm__copy::before { display: none; }
   .xm__eyebrow, .xm__title, .xm__lead, .xm__promo, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
   .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; }
-  .xm { padding-top: 1.75rem; }
-  .xm__title { font-size: 14.6vw; padding-right: 0; }
+  .xm { padding-top: 2.25rem; }
+  /* jeden rząd na około 3/4 szerokości ekranu, z wyraźnym marginesem po bokach */
+  .xm__title { margin: 0.1em 0 0; padding: 0.08em 0.2em 0.14em; font-size: 12.6vw; }
   .xm__lead { max-width: none; font-size: 1.125rem; }
   .xm__promo { font-size: 0.8125rem; letter-spacing: 0.18em; }
   .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.25rem; }
@@ -212,7 +215,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 /* tablet: tekst węższy i mniejszy, przyciski obok siebie */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .xm { padding-top: 3rem; }
-  .xm__title { font-size: 13vw; }
+  .xm__title { font-size: 10.5vw; }
   .xm__lead { max-width: 36rem; margin-inline: auto; }
   .xm__cta { justify-content: center; }
   .xm__cta .btn { flex: 0 1 auto; }

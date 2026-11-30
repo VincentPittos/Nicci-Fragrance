@@ -34,7 +34,7 @@
       eyebrow: 'Oferty świąteczne',
       title: 'Luksus pod choinkę',
       // zestawy dla niej, dla niego, dla mamy i dla taty dokłada strona (decyzja 120); bez nazw marek (właściciel 30.11)
-      lead: 'Zapach zostaje z bliską osobą długo po świętach i przypomina o Tobie przy każdym psiknięciu. Ponad 50 luksusowych perfum kupisz taniej aż do Wigilii, a do tego gotowe zestawy prezentowe dla niej, dla niego, dla mamy i dla taty.',
+      lead: 'Podaruj zapach, który bliska osoba będzie nosić długo po świętach. Wybrane perfumy z najwyższej półki są teraz w świątecznych cenach, a obok nich gotowe zestawy prezentowe dla niej, dla niego, dla mamy i dla taty.',
       timer: { przed: 'Do startu świątecznych ofert', trwa: 'Do Wigilii' },
       note: { przed: 'Start 30 listopada o północy.', trwa: 'Świąteczne ceny obowiązują do 24 grudnia.' },
       pustoTytul: { przed: 'Świąteczne oferty pojawią się 30 listopada', trwa: 'Oferty chwilowo się wyprzedały' },
