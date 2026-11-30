@@ -152,7 +152,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 /* blok od lewej krawędzi ekranu (nie w kolumnie 90rem), wysoko, żeby duży napis był nad pudełkiem */
 .xm__inner {
   display: flex; flex-direction: column; justify-content: flex-start;
-  height: 100%; padding: clamp(2.5rem, 8vh, 6rem) max(var(--gutter), 4.5vw) 2rem;
+  height: 100%; padding: clamp(3rem, 14vh, 7rem) max(var(--gutter), 4.5vw) 2rem;
 }
 .xm__copy { position: relative; }
 /* ciepła poświata za napisem, jak światło kominka */
@@ -169,7 +169,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 /* oferta nad przyciskami (właściciel 30.11); na komputerze jeden rząd, rozmiar od szerokości ekranu, żeby zmieścił
    się w lewej kolumnie przed pudełkiem */
 .xm__oferta {
-  margin: 1.5rem 0 0; white-space: nowrap;
+  margin: 1.75rem 0 0; white-space: nowrap;
   font: 500 clamp(0.6875rem, 0.85vw, 0.875rem)/1.5 'Jost', sans-serif; letter-spacing: 0.22em; text-transform: uppercase;
   color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
@@ -184,13 +184,13 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
 }
-/* szerokość od ekranu: opis kończy się ok. 40% szerokości, przed pudełkiem */
+/* szerokość od ekranu: opis (ok. 3 linijki) kończy się ok. 43% szerokości, przed pudełkiem */
 .xm__lead {
-  margin: 0.6rem 0 0; max-width: min(34rem, 36vw); text-wrap: pretty;
-  font: 500 clamp(1.15rem, 1.4vw, 1.45rem)/1.45 'Cormorant Garamond', serif;
+  margin: 0.7rem 0 0; max-width: min(36rem, 38vw); text-wrap: pretty;
+  font: 500 clamp(1.2rem, 1.55vw, 1.6rem)/1.45 'Cormorant Garamond', serif;
   color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
 }
-.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1rem; }
+.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.25rem; }
 .xm__cta .btn--outline { --_bd: rgb(255 255 255 / 0.75); --_fg: #fff; }
 
 @media (max-width: 63.99rem) {
