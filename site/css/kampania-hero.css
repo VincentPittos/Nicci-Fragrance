@@ -129,23 +129,27 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 
 .xm {
   position: relative; isolation: isolate; overflow: hidden;
-  width: 100%; height: clamp(36rem, calc(100vw * 9 / 16), 54rem);
+  width: 100%; height: clamp(36rem, calc(100vw * 9 / 16), 60rem);
   background: #0d0907; color: #fff;
 }
 .xm__bg { position: absolute; inset: 0; z-index: -2; }
 .xm__bg picture { display: contents; }
-.xm__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+/* na szerokich ekranach zdjęcie jest przycięte w pionie; 30% zostawia więcej miejsca nad pudełkiem na napis */
+.xm__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
 .xm__bg::after {
   content: ""; position: absolute; inset: 0;
   background:
+    radial-gradient(42% 26% at 30% 24%, rgb(10 7 5 / 0.5), rgb(10 7 5 / 0) 100%),
     linear-gradient(90deg, rgb(10 7 5 / 0.86) 0%, rgb(10 7 5 / 0.66) 30%, rgb(10 7 5 / 0.18) 50%, rgb(10 7 5 / 0) 60%),
     linear-gradient(0deg, rgb(10 7 5 / 0.35), rgb(10 7 5 / 0) 30%);
 }
+/* napis w jednym rzędzie (właściciel 30.11) jest szeroki, więc blok tekstu stoi wysoko i od lewej krawędzi ekranu,
+   a nie w środkowej kolumnie 90rem: na szerokich ekranach nie wchodzi na choinkę */
 .xm__inner {
-  display: flex; flex-direction: column; justify-content: center;
-  max-width: 90rem; height: 100%; margin: 0 auto; padding: 2rem var(--gutter);
+  display: flex; flex-direction: column; justify-content: flex-start;
+  height: 100%; padding: clamp(3rem, 9.5vh, 6.5rem) max(var(--gutter), 4.5vw) 2rem;
 }
-.xm__copy { position: relative; max-width: 36rem; }
+.xm__copy { position: relative; }
 /* ciepła poświata za napisem, jak światło kominka */
 .xm__copy::before {
   content: ""; position: absolute; left: -10%; top: 12%; z-index: -1; width: 100%; height: 55%;
@@ -159,14 +163,14 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 }
 /* zapas w padding: gradient (background-clip: text) maluje tylko w ramce, a pętle Carattere wychodzą poza linię */
 .xm__title {
-  margin: 0.2em 0 0; padding: 0.05em 0.15em 0.12em 0;
-  font: 400 clamp(5rem, 8.2vw, 8.6rem)/0.95 'Carattere', cursive;
+  margin: 0.12em 0 0; padding: 0.05em 0.15em 0.12em 0; white-space: nowrap;
+  font: 400 clamp(5.5rem, 9vw, 9.5rem)/0.95 'Carattere', cursive;
   background: linear-gradient(180deg, #f7e3b5 0%, #e2b970 45%, #b98b45 72%, #ebcb8a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
 }
 .xm__lead {
-  margin: 0.9rem 0 0; max-width: 33rem;
+  margin: 0.7rem 0 0; max-width: 34rem; text-wrap: pretty;
   font: 500 clamp(1.25rem, 1.55vw, 1.6rem)/1.35 'Cormorant Garamond', serif;
   color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
 }
@@ -192,7 +196,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   .xm__eyebrow, .xm__title, .xm__lead, .xm__promo, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
   .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; }
   .xm { padding-top: 1.75rem; }
-  .xm__title { font-size: 16.5vw; padding-right: 0; }
+  .xm__title { font-size: 14.6vw; padding-right: 0; }
   .xm__lead { max-width: none; font-size: 1.125rem; }
   .xm__promo { font-size: 0.8125rem; letter-spacing: 0.18em; }
   .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.25rem; }
@@ -208,7 +212,7 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 /* tablet: tekst węższy i mniejszy, przyciski obok siebie */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .xm { padding-top: 3rem; }
-  .xm__title { font-size: 11vw; }
+  .xm__title { font-size: 13vw; }
   .xm__lead { max-width: 36rem; margin-inline: auto; }
   .xm__cta { justify-content: center; }
   .xm__cta .btn { flex: 0 1 auto; }
