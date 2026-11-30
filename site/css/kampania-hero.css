@@ -121,9 +121,11 @@ html[data-kampania="christmas"][data-faza="trwa"] .site-header::after { opacity:
 }
 
 /* Święta (decyzja 121): sekcja .xm z grafiką z posta świątecznego (choinka, kominek, pudełko z atomizerami Nicci),
-   widoczna od 30.11.2026 00:00 do 25.12.2026 00:00. Napis „Luksus pod choinkę” złotym pismem odręcznym, bez dużej
-   liczby rabatu (właściciel 30.11: wyglądała nieestetycznie). Na komputerze tekst po lewej na przyciemnionej części
-   zdjęcia, na telefonie i tablecie jak w .bw: napisy, zdjęcie 5:4 (prawa część grafiki z pudełkiem), przyciski. */
+   widoczna od 30.11.2026 00:00 do 25.12.2026 00:00. Cztery poziomy tekstu: oferta złotymi kapitalikami, napis
+   „Luksus pod choinkę” w jednym rzędzie, dwa zdania opisu, przyciski. Bez dużej liczby rabatu, dat i cen (właściciel
+   30.11). Na komputerze blok stoi pośrodku wysokości w ciemnej, lewej części zdjęcia i kończy się przed pudełkiem
+   (pudełko zaczyna się ok. 45% szerokości, choinka ok. 55%); na telefonie i tablecie jak w .bw: napisy, zdjęcie 5:4
+   (prawa część grafiki z pudełkiem), przyciski. */
 .xm { display: none; }
 html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 
@@ -134,75 +136,68 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 }
 .xm__bg { position: absolute; inset: 0; z-index: -2; }
 .xm__bg picture { display: contents; }
-/* na szerokich ekranach zdjęcie jest przycięte w pionie; 30% zostawia więcej miejsca nad pudełkiem na napis */
+/* na szerokich ekranach zdjęcie jest przycięte w pionie; 30% zostawia więcej miejsca nad pudełkiem */
 .xm__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
 .xm__bg::after {
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(42% 26% at 30% 24%, rgb(10 7 5 / 0.5), rgb(10 7 5 / 0) 100%),
-    linear-gradient(90deg, rgb(10 7 5 / 0.86) 0%, rgb(10 7 5 / 0.66) 30%, rgb(10 7 5 / 0.18) 50%, rgb(10 7 5 / 0) 60%),
+    linear-gradient(90deg, rgb(10 7 5 / 0.88) 0%, rgb(10 7 5 / 0.7) 30%, rgb(10 7 5 / 0.2) 48%, rgb(10 7 5 / 0) 58%),
     linear-gradient(0deg, rgb(10 7 5 / 0.35), rgb(10 7 5 / 0) 30%);
 }
-/* napis w jednym rzędzie (właściciel 30.11) jest szeroki, więc blok tekstu stoi wysoko i od lewej krawędzi ekranu,
-   a nie w środkowej kolumnie 90rem: na szerokich ekranach nie wchodzi na choinkę */
+/* blok od lewej krawędzi ekranu (nie w kolumnie 90rem), żeby na szerokich ekranach nie wchodził na pudełko;
+   większy dolny padding podnosi go optycznie nad środek */
 .xm__inner {
-  display: flex; flex-direction: column; justify-content: flex-start;
-  height: 100%; padding: clamp(3rem, 13vh, 8rem) max(var(--gutter), 4.5vw) 2rem;
+  display: flex; flex-direction: column; justify-content: center;
+  height: 100%; padding: 2rem max(var(--gutter), 4.5vw) clamp(3rem, 9vh, 6rem);
 }
 .xm__copy { position: relative; }
 /* ciepła poświata za napisem, jak światło kominka */
 .xm__copy::before {
-  content: ""; position: absolute; left: -10%; top: 12%; z-index: -1; width: 100%; height: 55%;
-  background: radial-gradient(50% 50% at 45% 50%, rgb(232 190 120 / 0.22), rgb(232 190 120 / 0) 70%);
+  content: ""; position: absolute; left: -10%; top: 10%; z-index: -1; width: 90%; height: 60%;
+  background: radial-gradient(50% 50% at 45% 50%, rgb(232 190 120 / 0.16), rgb(232 190 120 / 0) 70%);
   filter: blur(16px); pointer-events: none;
 }
 .xm__eyebrow {
   margin: 0;
-  font: 500 0.875rem/1.4 'Jost', sans-serif; letter-spacing: 0.32em; text-transform: uppercase;
+  font: 500 0.875rem/1.5 'Jost', sans-serif; letter-spacing: 0.3em; text-transform: uppercase;
   color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
+.xm__sep { margin: 0 0.35em; }
 /* zapas w padding: gradient (background-clip: text) maluje tylko w ramce, a pętle Carattere wychodzą poza linię;
-   ujemny margines trzyma lewą krawędź liter w linii z nadtytułem. Bez white-space: nowrap: zanim wczyta się
-   Carattere, zastępcza kursywa (na iPhonie szersza) przeszłaby do drugiego rzędu zamiast wyjść poza ekran. */
+   ujemny margines trzyma lewą krawędź liter w linii z resztą tekstu. Bez white-space: nowrap: zanim wczyta się
+   Carattere, zastępcza kursywa (na iPhonie szersza) przejdzie do drugiego rzędu zamiast wyjść poza ekran. */
 .xm__title {
-  margin: 0.1em 0 0 -0.2em; padding: 0.08em 0.2em 0.14em;
-  font: 400 clamp(5.5rem, 8.5vw, 9rem)/0.95 'Carattere', cursive;
+  margin: 0.14em 0 0 -0.2em; padding: 0.08em 0.2em 0.14em;
+  font: 400 clamp(5rem, 6.6vw, 8.5rem)/0.95 'Carattere', cursive;
   background: linear-gradient(180deg, #f7e3b5 0%, #e2b970 45%, #b98b45 72%, #ebcb8a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
 }
 .xm__lead {
-  margin: 0.7rem 0 0; max-width: 31rem; text-wrap: pretty;
-  font: 500 clamp(1.25rem, 1.55vw, 1.6rem)/1.35 'Cormorant Garamond', serif;
+  margin: 0.6rem 0 0; max-width: 29rem; text-wrap: pretty;
+  font: 500 clamp(1.2rem, 1.45vw, 1.5rem)/1.4 'Cormorant Garamond', serif;
   color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
 }
-.xm__promo {
-  margin: 1.1rem 0 0;
-  font: 500 0.9375rem/1.4 'Jost', sans-serif; letter-spacing: 0.26em; text-transform: uppercase;
-  color: #e2b970; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
-}
-/* dwa krótkie rzędy bez kropki: w jednym rzędzie na laptopie wchodziłyby na wstążkę pudełka */
-.xm__promo span { display: block; }
-.xm__promo .xm__sep { display: none; }
-.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.6rem; }
+.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2rem; }
 .xm__cta .btn--outline { --_bd: rgb(255 255 255 / 0.75); --_fg: #fff; }
 
 @media (max-width: 63.99rem) {
   html[data-kampania="christmas"][data-faza="trwa"] .xm { display: flex; }
   .xm {
-    flex-direction: column; height: auto; padding: 2.25rem 0 2rem;
+    flex-direction: column; height: auto; padding: 2.5rem 0 2rem;
     background: radial-gradient(70% 24% at 50% 14%, rgb(232 190 120 / 0.12), rgb(232 190 120 / 0) 70%), #0d0907;
   }
   .xm__inner, .xm__copy { display: contents; }
   .xm__copy::before { display: none; }
-  .xm__eyebrow, .xm__title, .xm__lead, .xm__promo, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
-  .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; }
-  .xm { padding-top: 2.25rem; }
+  .xm__eyebrow, .xm__lead, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
+  /* oferta w dwóch rzędach bez kropki */
+  .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.24em; line-height: 1.7; }
+  .xm__eyebrow span { display: block; }
+  .xm__eyebrow .xm__sep { display: none; }
   /* jeden rząd na około 3/4 szerokości ekranu, z wyraźnym marginesem po bokach */
-  .xm__title { margin: 0.1em 0 0; padding: 0.08em 0.2em 0.14em; font-size: 12.6vw; }
-  .xm__lead { max-width: none; font-size: 1.125rem; }
-  .xm__promo { font-size: 0.8125rem; letter-spacing: 0.18em; }
-  .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.25rem; }
+  .xm__title { position: relative; z-index: 1; margin: 0.12em 0 0; padding: 0.08em 0.2em 0.14em; font-size: 12.6vw; text-align: center; }
+  .xm__lead { max-width: 22rem; margin: 0.4rem auto 0; padding-inline: var(--gutter); font-size: 1.125rem; }
+  .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.75rem; }
   .xm__bg img {
     height: auto; aspect-ratio: 5 / 4; object-position: 50% 50%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
@@ -212,11 +207,11 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   .xm__cta { order: 2; margin-top: 0.25rem; }
   .xm__cta .btn { flex: 1 1 100%; }
 }
-/* tablet: tekst węższy i mniejszy, przyciski obok siebie */
+/* tablet: przyciski obok siebie */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .xm { padding-top: 3rem; }
-  .xm__title { font-size: 10.5vw; }
-  .xm__lead { max-width: 36rem; margin-inline: auto; }
+  .xm__title { font-size: 10vw; }
+  .xm__lead { max-width: 30rem; }
   .xm__cta { justify-content: center; }
   .xm__cta .btn { flex: 0 1 auto; }
 }
