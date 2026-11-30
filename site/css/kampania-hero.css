@@ -122,8 +122,8 @@ html[data-kampania="christmas"][data-faza="trwa"] .site-header::after { opacity:
 
 /* Święta (decyzja 121): sekcja .xm z grafiką z posta świątecznego (choinka, kominek, pudełko z atomizerami Nicci),
    widoczna od 30.11.2026 00:00 do 25.12.2026 00:00. Cztery poziomy tekstu: oferta złotymi kapitalikami, napis
-   „Luksus pod choinkę” w jednym rzędzie, dwa zdania opisu, przyciski. Bez dużej liczby rabatu, dat i cen (właściciel
-   30.11). Na komputerze duży napis w jednym rzędzie stoi wysoko, nad pudełkiem (zdjęcie jest przesunięte o 7% w dół,
+   „Luksus pod choinkę”, opis, oferta, przyciski. Bez dużej liczby rabatu, dat i cen (właściciel
+   30.11), nad napisem „Święta z Nicci”, oferta złotymi kapitalikami nad przyciskami. Na komputerze duży napis w jednym rzędzie stoi wysoko, nad pudełkiem (zdjęcie jest przesunięte o 7% w dół,
    górny brzeg wtapia się w tło), opis i przyciski w ciemnej, lewej części zdjęcia; na telefonie i tablecie jak w .bw:
    napisy, zdjęcie 5:4 (prawa część grafiki z pudełkiem), przyciski; na telefonie napis w dwóch rzędach. */
 .xm { display: none; }
@@ -163,7 +163,14 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
 }
 .xm__eyebrow {
   margin: 0;
-  font: 500 0.875rem/1.5 'Jost', sans-serif; letter-spacing: 0.3em; text-transform: uppercase;
+  font: 500 0.875rem/1.5 'Jost', sans-serif; letter-spacing: 0.32em; text-transform: uppercase;
+  color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+/* oferta nad przyciskami (właściciel 30.11); na komputerze jeden rząd, rozmiar od szerokości ekranu, żeby zmieścił
+   się w lewej kolumnie przed pudełkiem */
+.xm__oferta {
+  margin: 1.5rem 0 0; white-space: nowrap;
+  font: 500 clamp(0.6875rem, 0.85vw, 0.875rem)/1.5 'Jost', sans-serif; letter-spacing: 0.22em; text-transform: uppercase;
   color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
 }
 .xm__sep { margin: 0 0.35em; }
@@ -171,18 +178,19 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
    ujemny margines trzyma lewą krawędź liter w linii z resztą tekstu. Bez white-space: nowrap: zanim wczyta się
    Carattere, zastępcza kursywa (na iPhonie szersza) przejdzie do drugiego rzędu zamiast wyjść poza ekran. */
 .xm__title {
-  margin: 0.14em 0 0 -0.2em; padding: 0.08em 0.2em 0.14em;
+  margin: 0.1em 0 0 -0.2em; padding: 0.08em 0.2em 0.14em;
   font: 400 clamp(5.5rem, 9.6vw, 10.5rem)/0.95 'Carattere', cursive;
   background: linear-gradient(180deg, #f7e3b5 0%, #e2b970 45%, #b98b45 72%, #ebcb8a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
 }
+/* szerokość od ekranu: opis kończy się ok. 40% szerokości, przed pudełkiem */
 .xm__lead {
-  margin: 0.6rem 0 0; max-width: 29rem; text-wrap: pretty;
-  font: 500 clamp(1.2rem, 1.45vw, 1.5rem)/1.4 'Cormorant Garamond', serif;
+  margin: 0.6rem 0 0; max-width: min(34rem, 36vw); text-wrap: pretty;
+  font: 500 clamp(1.15rem, 1.4vw, 1.45rem)/1.45 'Cormorant Garamond', serif;
   color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
 }
-.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2rem; }
+.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1rem; }
 .xm__cta .btn--outline { --_bd: rgb(255 255 255 / 0.75); --_fg: #fff; }
 
 @media (max-width: 63.99rem) {
@@ -193,13 +201,14 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
   }
   .xm__inner, .xm__copy { display: contents; }
   .xm__copy::before { display: none; }
-  .xm__eyebrow, .xm__lead, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
-  /* oferta w dwóch rzędach bez kropki */
-  .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.24em; line-height: 1.7; }
-  .xm__eyebrow span { display: block; }
-  .xm__eyebrow .xm__sep { display: none; }
+  .xm__eyebrow, .xm__oferta, .xm__lead, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
+  .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.26em; }
+  /* kolejność: napis i opis, zdjęcie, oferta w dwóch rzędach bez kropki, przyciski */
+  .xm__oferta { order: 2; margin-top: 0.25rem; white-space: normal; font-size: 0.75rem; letter-spacing: 0.24em; line-height: 1.7; }
+  .xm__oferta span { display: block; }
+  .xm__oferta .xm__sep { display: none; }
   .xm__title { position: relative; z-index: 1; margin: 0.12em 0 0; padding: 0.08em 0.2em 0.14em; font-size: 12vw; text-align: center; }
-  .xm__lead { max-width: 22rem; margin: 0.4rem auto 0; padding-inline: var(--gutter); font-size: 1.125rem; }
+  .xm__lead { max-width: 24rem; margin: 0.4rem auto 0; padding-inline: var(--gutter); font-size: 1.0625rem; }
   .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.75rem; }
   .xm__bg::after { display: none; }
   .xm__bg img {
@@ -207,12 +216,12 @@ html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
   }
-  .xm__cta { order: 2; margin-top: 0.25rem; }
+  .xm__cta { order: 3; margin-top: 1rem; }
   .xm__cta .btn { flex: 1 1 100%; }
 }
 /* telefon: napis w dwóch rzędach, „Luksus” nad „pod choinkę”, na około 3/4 szerokości ekranu */
 @media (max-width: 47.99rem) {
-  .xm__title { margin-top: 0.08em; font-size: 22vw; line-height: 0.92; }
+  .xm__title { margin-top: 0.04em; font-size: 22vw; line-height: 0.92; }
   .xm__title span { display: block; }
 }
 /* tablet: przyciski obok siebie */
