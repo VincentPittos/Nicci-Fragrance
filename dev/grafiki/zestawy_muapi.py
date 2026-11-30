@@ -26,7 +26,8 @@ from zapis import zapisz  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'dev', 'grafiki', 'zrodla', 'zestawy')
 OUT = os.path.join(ROOT, 'site', 'img', 'zestawy')
-WERSJE = {'essentials': 'v3', 'z04': 'v3', 'z05': 'v3', 'z06': 'v3', 'z07': 'v2'}
+WERSJE = {'essentials': 'v3', 'z04': 'v3', 'z05': 'v3', 'z06': 'v3', 'z07': 'v2',
+          'dla-niej': 'v1', 'dla-niego': 'v1', 'dla-mamy': 'v1', 'dla-taty': 'v1'}
 
 
 def main():

@@ -151,9 +151,41 @@
     z06: 'Pięć zapachów na chłodniejsze dni: świeży Y Parfum, ciepły Sauvage Parfum z wanilią, zamszowy Ganymede, otulający Noir Extreme i Cedrat Boise, w którym cytryna spotyka skórę. Dla kogoś, kto szuka zapachu na jesień i chce wybrać go po kilku dniach noszenia.',
     z07: 'Pięć ciepłych zapachów na zimowe wieczory: bursztynowy Grand Soir, tytoń z wanilią Toma Forda, szafran z oudem i tonką od Montale, marakuja z różą i oudem od Maison Crivelli oraz Bottled Absolu od Hugo Boss. Dla kogoś, kto lubi zapachy gęste, słodkie i wyraźne.'
   };
+  // Zestawy prezentowe na Święta (decyzja 120; skład i ceny z arkusza kalkulacji właściciela): 4 × 5 ml, widoczne od
+  // 30.11 do 25.12. Strona dokłada je sama, bo arkusz sklepu ich nie ma (sprzedaż wstrzymana, zamówienia przez
+  // Instagram); zestaw o tym samym id w arkuszu ma pierwszeństwo. Bez „ceny osobno”: 5 ml większości z nich nie
+  // ma w sprzedaży, więc oszczędności nie da się uczciwie policzyć.
+  var ZESTAWY_PREZENTOWE = {
+    od: '2026-11-30T00:00:00+01:00', do: '2026-12-25T00:00:00+01:00',
+    lista: [
+      ['dla-niej', 'GIFT SET FOR HER', 26000, ['p40', 'p98', 'p29', 'p87'], 'Cztery zapachy po 5 ml, które otulają i zostają w pamięci: owocowa Kirke z marakują i brzoskwinią, wiśniowy likier Wet Cherry Liquor, kakao z pomarańczą w Chocolate Greedy i ciemna, zmysłowa Black Orchid z trufą i śliwką. Prezent dla niej, jeśli lubi zapachy słodkie i wyraziste.'],
+      ['dla-niego', 'GIFT SET FOR HIM', 25000, ['p10', 'p11', 'p45', 'p30'], 'Cztery zapachy po 5 ml dla niego: Naxos z miodem, tytoniem i lawendą, Aventus z ananasem i dymną brzozą, cytrusowy Vibrato z magnolią i Honey Aoud, w którym miód spotyka skórę i oud. Od dziennej świeżości po wieczorne ciepło w jednym pudełku.'],
+      ['dla-mamy', 'GIFT SET FOR MOTHER', 26500, ['p74', 'p73', 'p84', 'p27'], 'Cztery zapachy po 5 ml dla mamy: Opera z różą turecką i ambrą, Akigala Mandarino z mandarynką i maliną, herbaciany Wūlóng Chá z bergamotką i figą oraz Intense Café, w którym kawa łączy się z różą i wanilią. Elegancki prezent dla kogoś, kto lubi kwiaty, owoce i ciepłe akcenty.'],
+      ['dla-taty', 'GIFT SET FOR FATHER', 22500, ['p32', 'p44', 'p53', 'p31'], 'Cztery zapachy po 5 ml dla taty: skórzany Ombré Leather z kardamonem, drzewny Bois Impérial z kadzidłem i wetywerią, korzenny Sauvage Elixir z cynamonem i lawendą oraz Intense Pepper z czarnym pieprzem i cedrem. Klasyka na co dzień i do garnituru w jednym pudełku.']
+    ]
+  };
+  ZESTAWY_PREZENTOWE.lista.forEach(function (z) { ZESTAWY_ZDJECIA[z[0]] = z[0] + '-v1'; });
+  function withPrezenty(data) {
+    var teraz = terazMs();
+    if (teraz < Date.parse(ZESTAWY_PREZENTOWE.od) || teraz >= Date.parse(ZESTAWY_PREZENTOWE.do)) return data;
+    var byId = {};
+    (data.products || []).forEach(function (p) { byId[p.id] = p; });
+    ZESTAWY_PREZENTOWE.lista.forEach(function (z) {
+      if (data.sets.some(function (s) { return s.id === z[0]; })) return;
+      var sklad = z[3].map(function (id) {
+        var p = byId[id];
+        return p && { id: id, marka: p.marka, nazwa: p.nazwa, ml: 5, available: (p.variants || []).some(function (v) { return v.available; }) };
+      }).filter(Boolean);
+      if (sklad.length !== z[3].length) return;
+      data.sets.push({ id: z[0], nazwa: z[1], opis: z[4], rodzina: '', price: z[2], cenaOsobno: null, sklad: sklad,
+        available: sklad.every(function (x) { return x.available; }) });
+    });
+    return data;
+  }
   function withZestawy(data) {
     if (!data || !data.sets) return data;
     data.sets = data.sets.filter(function (s) { return ZESTAWY_UKRYTE.indexOf(s.id) === -1; });
+    withPrezenty(data);
     data.sets.forEach(function (s) {
       if (!s.zdjecie && ZESTAWY_ZDJECIA[s.id]) s.zdjecie = '/img/zestawy/' + ZESTAWY_ZDJECIA[s.id] + '-800.webp';
       if (!s.opis && ZESTAWY_OPISY[s.id]) s.opis = ZESTAWY_OPISY[s.id];
