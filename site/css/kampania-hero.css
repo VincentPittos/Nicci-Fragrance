@@ -14,9 +14,12 @@
 
 .bw { display: none; }
 html[data-kampania="black-weeks"][data-faza="trwa"] .bw { display: block; }
-html[data-kampania="black-weeks"][data-faza="trwa"] .hero { display: none; }
-html[data-kampania="black-weeks"][data-faza="trwa"] .site-header { margin-bottom: 0; background-color: var(--bg-dark); }
-html[data-kampania="black-weeks"][data-faza="trwa"] .site-header::after { opacity: 1; }
+html[data-kampania="black-weeks"][data-faza="trwa"] .hero,
+html[data-kampania="christmas"][data-faza="trwa"] .hero { display: none; }
+html[data-kampania="black-weeks"][data-faza="trwa"] .site-header,
+html[data-kampania="christmas"][data-faza="trwa"] .site-header { margin-bottom: 0; background-color: var(--bg-dark); }
+html[data-kampania="black-weeks"][data-faza="trwa"] .site-header::after,
+html[data-kampania="christmas"][data-faza="trwa"] .site-header::after { opacity: 1; }
 
 .bw {
   position: relative; isolation: isolate; overflow: hidden;
@@ -115,4 +118,101 @@ html[data-kampania="black-weeks"][data-faza="trwa"] .site-header::after { opacit
 }
 @media (forced-colors: active) {
   .bw__eyebrow, .bw__deal { background: none; color: CanvasText; filter: none; }
+}
+
+/* Święta (decyzja 121): sekcja .xm z grafiką z posta świątecznego (choinka, kominek, pudełko z atomizerami Nicci),
+   widoczna od 30.11.2026 00:00 do 25.12.2026 00:00. Napis „Luksus pod choinkę” złotym pismem odręcznym, bez dużej
+   liczby rabatu (właściciel 30.11: wyglądała nieestetycznie). Na komputerze tekst po lewej na przyciemnionej części
+   zdjęcia, na telefonie i tablecie jak w .bw: napisy, zdjęcie 5:4 (prawa część grafiki z pudełkiem), przyciski. */
+.xm { display: none; }
+html[data-kampania="christmas"][data-faza="trwa"] .xm { display: block; }
+
+.xm {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 100%; height: clamp(36rem, calc(100vw * 9 / 16), 54rem);
+  background: #0d0907; color: #fff;
+}
+.xm__bg { position: absolute; inset: 0; z-index: -2; }
+.xm__bg picture { display: contents; }
+.xm__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.xm__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgb(10 7 5 / 0.86) 0%, rgb(10 7 5 / 0.66) 30%, rgb(10 7 5 / 0.18) 50%, rgb(10 7 5 / 0) 60%),
+    linear-gradient(0deg, rgb(10 7 5 / 0.35), rgb(10 7 5 / 0) 30%);
+}
+.xm__inner {
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 90rem; height: 100%; margin: 0 auto; padding: 2rem var(--gutter);
+}
+.xm__copy { position: relative; max-width: 36rem; }
+/* ciepła poświata za napisem, jak światło kominka */
+.xm__copy::before {
+  content: ""; position: absolute; left: -10%; top: 12%; z-index: -1; width: 100%; height: 55%;
+  background: radial-gradient(50% 50% at 45% 50%, rgb(232 190 120 / 0.22), rgb(232 190 120 / 0) 70%);
+  filter: blur(16px); pointer-events: none;
+}
+.xm__eyebrow {
+  margin: 0;
+  font: 500 0.875rem/1.4 'Jost', sans-serif; letter-spacing: 0.32em; text-transform: uppercase;
+  color: #d9b26e; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+/* zapas w padding: gradient (background-clip: text) maluje tylko w ramce, a pętle Carattere wychodzą poza linię */
+.xm__title {
+  margin: 0.2em 0 0; padding: 0.05em 0.15em 0.12em 0;
+  font: 400 clamp(5rem, 8.2vw, 8.6rem)/0.95 'Carattere', cursive;
+  background: linear-gradient(180deg, #f7e3b5 0%, #e2b970 45%, #b98b45 72%, #ebcb8a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgb(232 190 120 / 0.32)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.55));
+}
+.xm__lead {
+  margin: 0.9rem 0 0; max-width: 33rem;
+  font: 500 clamp(1.25rem, 1.55vw, 1.6rem)/1.35 'Cormorant Garamond', serif;
+  color: #f3e9da; text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
+}
+.xm__promo {
+  margin: 1.1rem 0 0;
+  font: 500 0.9375rem/1.4 'Jost', sans-serif; letter-spacing: 0.26em; text-transform: uppercase;
+  color: #e2b970; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+/* dwie linie zamiast łamania w środku: cena, potem zestawy */
+.xm__promo span { display: block; }
+.xm__promo .xm__sep { display: none; }
+.xm__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.6rem; }
+.xm__cta .btn--outline { --_bd: rgb(255 255 255 / 0.75); --_fg: #fff; }
+
+@media (max-width: 63.99rem) {
+  html[data-kampania="christmas"][data-faza="trwa"] .xm { display: flex; }
+  .xm {
+    flex-direction: column; height: auto; padding: 2.25rem 0 2rem;
+    background: radial-gradient(70% 24% at 50% 14%, rgb(232 190 120 / 0.12), rgb(232 190 120 / 0) 70%), #0d0907;
+  }
+  .xm__inner, .xm__copy { display: contents; }
+  .xm__copy::before { display: none; }
+  .xm__eyebrow, .xm__title, .xm__lead, .xm__promo, .xm__cta { position: relative; z-index: 1; margin-inline: var(--gutter); text-align: center; }
+  .xm__eyebrow { font-size: 0.75rem; letter-spacing: 0.22em; }
+  .xm { padding-top: 1.75rem; }
+  .xm__title { font-size: 16.5vw; padding-right: 0; }
+  .xm__lead { max-width: none; font-size: 1.125rem; }
+  .xm__promo { font-size: 0.8125rem; letter-spacing: 0.18em; }
+  .xm__bg { order: 1; position: relative; inset: auto; z-index: 0; margin-top: 0.25rem; }
+  .xm__bg img {
+    height: auto; aspect-ratio: 5 / 4; object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+  .xm__bg::after { display: none; }
+  .xm__cta { order: 2; margin-top: 0.25rem; }
+  .xm__cta .btn { flex: 1 1 100%; }
+}
+/* tablet: tekst węższy i mniejszy, przyciski obok siebie */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .xm { padding-top: 3rem; }
+  .xm__title { font-size: 11vw; }
+  .xm__lead { max-width: 36rem; margin-inline: auto; }
+  .xm__cta { justify-content: center; }
+  .xm__cta .btn { flex: 0 1 auto; }
+}
+@media (forced-colors: active) {
+  .xm__title { background: none; color: CanvasText; filter: none; }
 }

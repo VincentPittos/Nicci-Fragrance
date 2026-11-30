@@ -31,10 +31,10 @@
       rules: 'Obniżka dotyczy pojemności oznaczonych na karcie zapachu i trwa do 29 listopada do północy.'
     },
     christmas: {
-      eyebrow: 'Oferty specjalne',
+      eyebrow: 'Oferty świąteczne',
       title: 'Luksus pod choinkę',
-      // bez zestawów dla niego, dla niej, dla taty i dla mamy, dopóki nie ma ich w arkuszu (decyzja 119)
-      lead: 'Do −20% na wybrane perfumy, aż do Wigilii. Prezent, który zachwyca od pierwszej nuty.',
+      // zestawy dla niej, dla niego, dla mamy i dla taty dokłada strona (decyzja 120); bez nazw marek (właściciel 30.11)
+      lead: 'Zapach zostaje z bliską osobą długo po świętach i przypomina o Tobie przy każdym psiknięciu. Ponad 50 luksusowych perfum kupisz taniej aż do Wigilii, a do tego gotowe zestawy prezentowe dla niej, dla niego, dla mamy i dla taty.',
       timer: { przed: 'Do startu świątecznych ofert', trwa: 'Do Wigilii' },
       note: { przed: 'Start 30 listopada o północy.', trwa: 'Świąteczne ceny obowiązują do 24 grudnia.' },
       pustoTytul: { przed: 'Świąteczne oferty pojawią się 30 listopada', trwa: 'Oferty chwilowo się wyprzedały' },

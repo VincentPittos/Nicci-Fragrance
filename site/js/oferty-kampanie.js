@@ -36,6 +36,7 @@ window.NicciKampanie = (function () {
   // loading="lazy", żeby poza kampanią się nie pobierało; w trakcie kampanii dokładamy preload zdjęcia i fontu,
   // tak samo jak zwykły hero (media, srcset i sizes muszą zgadzać się z <picture> w index.html).
   var bw4 = '/img/kampanie/bw-hero2-4x5-', bw21 = '/img/kampanie/bw-hero2-21x9-';
+  var xm5 = '/img/kampanie/xm-hero-5x4-', xm16 = '/img/kampanie/xm-hero-16x9-';
   var HERO = {
     'black-weeks': [
       { as: 'image', type: 'image/avif', media: '(max-width: 63.99rem)', fetchpriority: 'high', imagesizes: '100vw',
@@ -43,6 +44,13 @@ window.NicciKampanie = (function () {
       { as: 'image', type: 'image/avif', media: '(min-width: 64rem)', fetchpriority: 'high', imagesizes: '(max-width: 84rem) 84rem, 100vw',
         imagesrcset: bw21 + '1280.avif 1280w, ' + bw21 + '1920.avif 1920w, ' + bw21 + '2560.avif 2560w, ' + bw21 + '3168.avif 3168w' },
       { as: 'font', type: 'font/woff2', href: '/fonts/anton-pl-c3f82c.woff2', crossorigin: '' }
+    ],
+    // Carattere, Cormorant i Jost index.html ładuje już w <head>
+    christmas: [
+      { as: 'image', type: 'image/avif', media: '(max-width: 63.99rem)', fetchpriority: 'high', imagesizes: '100vw',
+        imagesrcset: xm5 + '640.avif 640w, ' + xm5 + '960.avif 960w, ' + xm5 + '1280.avif 1280w, ' + xm5 + '1920.avif 1920w' },
+      { as: 'image', type: 'image/avif', media: '(min-width: 64rem)', fetchpriority: 'high', imagesizes: '100vw',
+        imagesrcset: xm16 + '1280.avif 1280w, ' + xm16 + '1920.avif 1920w, ' + xm16 + '2560.avif 2560w, ' + xm16 + '2752.avif 2752w' }
     ]
   };
   if (k && faza === 'trwa' && HERO[k.id] && html.hasAttribute('data-hero-kampanii') && document.head) {
