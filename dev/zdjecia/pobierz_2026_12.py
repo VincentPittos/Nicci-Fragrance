@@ -4,7 +4,8 @@ Zdjęcia zapachów dodanych w grudniu 2026 (Lp. 101 do 110 w arkuszu doradcy, p1
 
 Zasady jak w pobierz_nowe.py: oficjalne strony i sklepy producentów, każdy adres sprawdzony w robots.txt,
 bez obchodzenia blokad, źródło każdego pliku w dev/zdjecia/zrodla.csv. Strona YSL odpowiada 403, więc zdjęcie
-Babycat nie pobieramy (u sprzedawców obrazy są zablokowane w robots.txt), to zdjęcie dostarcza właściciel.
+Babycat nie pobieramy (u sprzedawców obrazy są zablokowane), zdjęcie przysłał właściciel
+(dev/zdjecia/zdjecia_wlasciciela.py).
 Pliki trafiają do dev/zdjecia/zrodla/ (poza gitem) jako {id}_{n}.{rozszerzenie}.
 
 Użycie:

@@ -156,7 +156,7 @@ const NOWE_2026_12 = [
   "cena_20": 350,
   "ml_dostepne": "",
   "podobne": "p100, p95, p29",
-  "zdjecie_url": "",
+  "zdjecie_url": "/img/produkty/p105-800.webp",
   "kolejnosc": 105,
   "okazja": "Randka, eleganckie spotkania",
   "bestseller": "",

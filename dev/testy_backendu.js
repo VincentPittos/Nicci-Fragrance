@@ -1099,8 +1099,8 @@ test('nowe zapachy 2026-12: pliki strony i Apps Script aktualne, dane jak reszta
   assert.equal(N.slug('melon miodowy'), 'melon', 'melon miodowy nie dostaje miodu');
   assert.equal(N.slug('goździk'), 'gozdzik');
   assert.equal(N.slug('benzoes'), 'zywice');
-  // zdjęcie ma każdy nowy zapach poza YSL Babycat (strona marki odpowiada 403, zdjęcie dośle właściciel)
-  deq(w.produkty.filter((p) => !p.zdjecie).map((p) => p.id), ['p105']);
+  // zdjęcie ma każdy nowy zapach (YSL Babycat od właściciela, bo strona marki odpowiada 403)
+  deq(w.produkty.filter((p) => !p.zdjecie).map((p) => p.id), []);
 });
 
 test('nowe zapachy 2026-12: strona dokłada je tylko, gdy arkusza ich nie ma, i nie dubluje przy drugim przejściu', () => {

@@ -63,6 +63,8 @@ PLIKI = {
     'p94': '440X440-SQ-180736221110357437251771581.png',
     'p99': 'sisley-soir-d-orient.jpg',
     'p100': 'vanilla-black-pepper_bohoboco_2.png',
+    # grudzień 2026 (decyzja 122): YSL Babycat przysłany w rozmowie, strona YSL odpowiada 403
+    'p105': 'ysl-babycat (czat).jpg',
     # 8.10 wieczorem: dwa ostatnie brakujące i Ambre Latte od właściciela w miejsce zdjęcia ze strony producenta
     'p81': 'ambre.jpg',
     'p83': 'oud.jpg',

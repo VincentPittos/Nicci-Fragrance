@@ -28,7 +28,7 @@ WYBOR.update({'p41': '1', 'p46': '2', 'p47': '2', 'p48': '2', 'p49': '2', 'p50':
 WYBOR.update({pid: '0' for pid in 'p72 p74 p75 p76 p77 p78 p79 p80 p81 p82 p84 p85 p86 p87 p88 p95 p96 p97'.split()})
 
 # grudzień 2026 (dev/zdjecia/pobierz_2026_12.py): ujęcie frontowe; p109 Mancera: wariant 0 to zdjęcie produktowe na
-# jasnym tle (wariant 1 to scena z kamieniem); p105 YSL Babycat bez zdjęcia (strona marki odpowiada 403)
+# jasnym tle (wariant 1 to scena z kamieniem); p105 YSL Babycat: zdjęcie od właściciela (zdjecia_wlasciciela.py)
 WYBOR.update({pid: '0' for pid in 'p101 p102 p103 p104 p106 p107 p108 p109 p110'.split()})
 
 # id: (x0, y0, x1, y1) jako części szerokości i wysokości zdjęcia
