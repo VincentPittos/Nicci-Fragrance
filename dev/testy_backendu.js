@@ -1063,6 +1063,107 @@ test('nuty: każda miniatura z reguł ma plik i podpis, a nuty dostają właści
   assert.equal(N.slug('davana'), null, 'davana bez miniatury: sam tekst');
 });
 
+// ---------- nowe zapachy z 2.12.2026 (decyzja 122) ----------
+test('nowe zapachy 2026-12: pliki strony i Apps Script aktualne, dane jak reszta katalogu, nuty z miniaturami', () => {
+  const fs = require('fs'), path = require('path');
+  const gen = require('./nowe_zapachy_2026_12');
+  const w = gen.zbuduj(gen.dane());
+  assert.equal(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'nowe-zapachy.js'), 'utf8'), w.js, 'nowe-zapachy.js aktualny (node dev/nowe_zapachy_2026_12.js)');
+  assert.equal(fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'Nowe_2026_12.gs'), 'utf8'), w.gs, 'Nowe_2026_12.gs aktualny');
+  deq(w.produkty.map((p) => p.id), ['p101', 'p102', 'p103', 'p104', 'p105', 'p106', 'p107', 'p108', 'p109', 'p110']);
+  const stare = new Set(productRows.map((r) => r.id));
+  const kanon = ['świeża', 'cytrusowa', 'aromatyczna', 'wodna', 'drzewna', 'skórzana', 'szyprowa', 'słodka', 'orientalna', 'ambrowa', 'gourmand', 'kwiatowa'];
+  const N = require(path.join(__dirname, '..', 'site', 'js', 'nuty.js'));
+  w.produkty.forEach((p) => {
+    assert.ok(!stare.has(p.id), p.id + ' nie koliduje z arkuszem');
+    assert.ok(kanon.indexOf(p.rodzina) !== -1, p.id + ' rodzina ' + p.rodzina);
+    assert.ok(p.klimat.length && p.klimat.every((k) => ['cytrusowy', 'aromatyczny', 'drzewny', 'slodki', 'orientalny', 'kwiatowy'].indexOf(k) !== -1), p.id + ' klimat');
+    assert.ok(['męski', 'damski', 'unisex'].indexOf(p.profil) !== -1 && ['dzień', 'wieczór', 'uniwersalna'].indexOf(p.pora) !== -1, p.id);
+    assert.equal(p.intensywnosc, gen.intensywnosc(p.projekcja), p.id + ' intensywność za projekcją');
+    deq(p.variants.map((v) => v.ml), [10, 20], p.id + ' 10 i 20 ml jak w arkuszu właściciela');
+    assert.ok(p.variants.every((v) => v.available && v.price > 0), p.id);
+    assert.ok(p.podobne.length && p.podobne.every((id) => stare.has(id) || /^p1(0[1-9]|10)$/.test(id)), p.id + ' podobne');
+    assert.ok(p.opis.length > 200 && p.nuty.glowy.length && p.nuty.serca.length && p.nuty.bazy.length, p.id + ' opis i nuty');
+    [].concat(p.nuty.glowy, p.nuty.serca, p.nuty.bazy).forEach((n) => {
+      const s = N.slug(n);
+      if (n !== 'kastoreum') assert.ok(s && fs.existsSync(path.join(__dirname, '..', 'site', 'img', 'nuty', s + '.webp')), p.id + ': ' + n);
+    });
+  });
+  // treść: bez półpauz i myślników, bez zakazanych słów marki, bez imbiru w Egypt i różowego pieprzu w Alexandria II
+  const tekst = JSON.stringify(gen.dane());
+  assert.doesNotMatch(tekst, /[–—]/);
+  assert.doesNotMatch(tekst.toLowerCase(), /odkryj|zanurz się|wyjątkow|kompleksow/);
+  const opis = (id) => w.produkty.find((p) => p.id === id);
+  assert.doesNotMatch(JSON.stringify([opis('p107').opis, opis('p107').nuty]), /imbir/i);
+  assert.doesNotMatch(JSON.stringify([opis('p108').opis, opis('p108').nuty]), /różow\w* pieprz/i);
+  assert.equal(N.slug('melon miodowy'), 'melon', 'melon miodowy nie dostaje miodu');
+  assert.equal(N.slug('goździk'), 'gozdzik');
+  assert.equal(N.slug('benzoes'), 'zywice');
+  // zdjęcie ma każdy nowy zapach poza YSL Babycat (strona marki odpowiada 403, zdjęcie dośle właściciel)
+  deq(w.produkty.filter((p) => !p.zdjecie).map((p) => p.id), ['p105']);
+});
+
+test('nowe zapachy 2026-12: strona dokłada je tylko, gdy arkusza ich nie ma, i nie dubluje przy drugim przejściu', () => {
+  const fs = require('fs'), path = require('path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'app.js'), 'utf8');
+  const window = {};
+  new Function('window', fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'nowe-zapachy.js'), 'utf8'))(window);
+  const withNowe = new Function('window', 'return ' + src.match(/function withNowe\(data\) \{[\s\S]*?\n  \}/)[0])(window);
+  const kat = be.buildCatalog_(productRows, [], {}, cfg, NOW);
+  const n = kat.products.length;
+  withNowe(kat);
+  assert.equal(kat.products.length, n + 10);
+  withNowe(kat);
+  assert.equal(kat.products.length, n + 10, 'drugie przejście (katalog z pamięci sesji) niczego nie dubluje');
+  // zapach o tym samym id w arkuszu ma pierwszeństwo
+  const zArkusza = { products: [{ id: 'p103', nazwa: 'z arkusza' }] };
+  withNowe(zArkusza);
+  assert.equal(zArkusza.products.filter((p) => p.id === 'p103').length, 1);
+  assert.equal(zArkusza.products.find((p) => p.id === 'p103').nazwa, 'z arkusza');
+  // kopia, nie ten sam obiekt: rabaty i najniższa cena z 30 dni nie zmieniają danych z nowe-zapachy.js
+  kat.products.find((p) => p.id === 'p101').variants[0].price = 1;
+  assert.equal(window.NicciNowe.find((p) => p.id === 'p101').variants[0].price, 6000);
+  // plik ładuje się na każdej stronie z katalogiem, przed app.js
+  fs.readdirSync(path.join(__dirname, '..', 'site')).filter((f) => /\.html$/.test(f)).forEach((f) => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'site', f), 'utf8');
+    if (html.indexOf('/js/app.js') === -1) return;
+    assert.ok(html.indexOf('/js/nowe-zapachy.js') !== -1 && html.indexOf('/js/nowe-zapachy.js') < html.indexOf('/js/app.js'), f);
+  });
+});
+
+test('nowe zapachy 2026-12: nowe_2026_12 dopisuje brakujące wiersze w arkuszu sklepu, drugi raz niczego nie dubluje', () => {
+  const fs = require('fs'), path = require('path'), vm = require('vm');
+  const code = fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'Code.gs'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'Nowe_2026_12.gs'), 'utf8');
+  const usuniete = [];
+  const ctx = { console, Intl, Date, JSON, Math, Logger: { log() {} }, CacheService: { getScriptCache: () => ({ remove: (k) => usuniete.push(k) }) } };
+  vm.createContext(ctx);
+  vm.runInContext(code + '\n;this.SHEET = SHEET;', ctx, { filename: 'Nowe_2026_12.gs' });
+  const tab = JSON.parse(JSON.stringify(sheet.Produkty));
+  // właściciel dopisał już p103 po swojemu: zostaje bez zmian
+  const head = tab[0];
+  const wlasny = head.map((k) => ({ id: 'p103', aktywny: 'TAK', marka: 'Montale', nazwa: 'Aoud Leather (własny)', cena_10: 75 }[k] || ''));
+  tab.push(wlasny);
+  const ss = fakeSpreadsheet({ [ctx.SHEET.PRODUKTY]: tab, [ctx.SHEET.LOG]: [['czas', 'poziom', 'zdarzenie', 'szczegoly']] });
+  ctx.SpreadsheetApp = { getActiveSpreadsheet: () => ss };
+  const opis = vm.runInContext('nowe_2026_12()', ctx);
+  assert.match(opis, /^Nowe zapachy: dopisane 9 z 10 \(p101, p102, p104, p105, p106, p107, p108, p109, p110\); już w arkuszu: p103\.$/, opis);
+  assert.ok(usuniete.length > 0, 'katalog odświeżony');
+  assert.ok(ss.sheets[ctx.SHEET.LOG].grid.some((r) => r[2] === 'nowe_2026_12'), 'wpis w zakładce Log');
+  const rows = be.tableToObjects_(ss.sheets[ctx.SHEET.PRODUKTY].grid);
+  assert.equal(rows.find((r) => r.id === 'p103').nazwa, 'Aoud Leather (własny)');
+  // katalog z arkusza po dopisaniu: te same zapachy co strona dokładała wcześniej (poza p103 właściciela)
+  const gen = require('./nowe_zapachy_2026_12');
+  const kat = be.buildCatalog_(rows, [], {}, be.CONFIG, NOW);
+  gen.zbuduj(gen.dane()).produkty.filter((p) => p.id !== 'p103').forEach((p) => {
+    const z = kat.products.find((x) => x.id === p.id);
+    deq(Object.assign({}, z, { podobne: [] }), Object.assign({}, JSON.parse(JSON.stringify(p)), { podobne: [] }), p.id);
+  });
+  const drugi = vm.runInContext('nowe_2026_12()', ctx);
+  assert.match(drugi, /^Nowe zapachy: dopisane 0 z 10; już w arkuszu: p101, p102, p103/, drugi);
+  assert.equal(be.tableToObjects_(ss.sheets[ctx.SHEET.PRODUKTY].grid).filter((r) => /^p1(0[1-9]|10)$/.test(r.id)).length, 10);
+});
+
 (async () => {
   for (const [name, fn] of tests) {
     try { await fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n     ' + e.message); process.exitCode = 1; }

@@ -27,6 +27,10 @@ WYBOR.update({'p41': '1', 'p46': '2', 'p47': '2', 'p48': '2', 'p49': '2', 'p50':
 # październik 2026 (dev/zdjecia/pobierz_nowe.py): wszędzie ujęcie frontowe, wariant 0
 WYBOR.update({pid: '0' for pid in 'p72 p74 p75 p76 p77 p78 p79 p80 p81 p82 p84 p85 p86 p87 p88 p95 p96 p97'.split()})
 
+# grudzień 2026 (dev/zdjecia/pobierz_2026_12.py): ujęcie frontowe; p109 Mancera: wariant 0 to zdjęcie produktowe na
+# jasnym tle (wariant 1 to scena z kamieniem); p105 YSL Babycat bez zdjęcia (strona marki odpowiada 403)
+WYBOR.update({pid: '0' for pid in 'p101 p102 p103 p104 p106 p107 p108 p109 p110'.split()})
+
 # id: (x0, y0, x1, y1) jako części szerokości i wysokości zdjęcia
 ODZNAKI = {
     'p36': (0.74, 0.0, 1.0, 0.20),   # Bois Pacifique: przezroczyste tło, plakietkę czyścimy do przezroczystości
@@ -37,24 +41,44 @@ ODZNAKI = {
 
 # ustawienia dla ujednolic_zdjecia.py: miękki cień obok flakonu (Amouage na papierze, Rabanne, Sospiro, Crivelli)
 USTAWIENIA = {pid: {'cien': True} for pid in 'p15 p16 p17 p19 p20 p41 p45 p66 p67 p78 p79 p85 p95 p96 p97'.split()}
+# p109 Mancera: jaśniejszy środek tła źródła (winieta); przy domyślnej czułości zostawał jaśniejszy prostokąt
+USTAWIENIA['p109'] = {'tol': 45, 'cien': True}
 
 
-def main():
+def main(tylko=None):
+    """tylko: lista id; wtedy kopiujemy tylko te zdjęcia (bez czyszczenia katalogu wybranych) i podmieniamy ich
+    wiersze w zrodla-wybrane.csv, np. gdy surowe pliki starszych zapachów nie leżą na tym komputerze."""
     rows = {(r['id'], r['wariant']): r for r in csv.DictReader(open(os.path.join(HERE, 'zrodla.csv'), encoding='utf-8'))}
     names = {}
     mock = os.path.join(os.path.dirname(HERE), 'dane', 'produkty.csv')
     if os.path.exists(mock):
         names = {r['id']: (r['marka'], r['nazwa']) for r in csv.DictReader(open(mock, encoding='utf-8'))}
-    with open(os.path.join(HERE, 'zrodla-wybrane.csv'), 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
+    nowe = os.path.join(os.path.dirname(HERE), 'dane', 'nowe_2026_12.json')
+    if os.path.exists(nowe):
+        names.update({z['id']: (z['marka'], z['nazwa']) for z in json.load(open(nowe, encoding='utf-8'))['zapachy']})
+    wybrane_csv = os.path.join(HERE, 'zrodla-wybrane.csv')
+    stare = []
+    if tylko and os.path.exists(wybrane_csv):
+        stare = [r for r in csv.reader(open(wybrane_csv, encoding='utf-8'))][1:]
+        stare = [r for r in stare if r[0] not in tylko]
+    with open(wybrane_csv, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
         w.writerow(['id', 'marka', 'nazwa', 'strona_producenta', 'plik_zrodlowy', 'poprawki'])
-        for pid, v in sorted(WYBOR.items()):
+        nowe_wiersze = []
+        for pid, v in WYBOR.items():
+            if tylko and pid not in tylko:
+                continue
             r = rows[(pid, v)]
             marka, nazwa = names.get(pid, ('', ''))
-            w.writerow([pid, marka, nazwa, r['strona'], r['obraz'], 'usunięta plakietka nagrody' if pid in ODZNAKI else ''])
-    shutil.rmtree(OUT, ignore_errors=True)
-    os.makedirs(OUT)
+            nowe_wiersze.append([pid, marka, nazwa, r['strona'], r['obraz'], 'usunięta plakietka nagrody' if pid in ODZNAKI else ''])
+        for r in sorted(stare + nowe_wiersze, key=lambda r: int(r[0][1:])):
+            w.writerow(r)
+    if not tylko:
+        shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT, exist_ok=True)
     for pid, v in sorted(WYBOR.items()):
+        if tylko and pid not in tylko:
+            continue
         r = rows[(pid, v)]
         src = os.path.join(RAW, r['plik'])
         ext = os.path.splitext(src)[1]
@@ -79,4 +103,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(set(sys.argv[1:]) or None)

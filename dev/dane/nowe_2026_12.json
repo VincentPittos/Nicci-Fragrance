@@ -1,0 +1,125 @@
+{
+  "_opis": "Zapachy dodane przez właściciela 2.12.2026 w arkuszu doradcy (Lp. 101 do 110). Jedno źródło dla arkusza doradcy, strony (site/js/nowe-zapachy.js) i jednorazowej funkcji arkusza sklepu (apps-script/Nowe_2026_12.gs); generuje dev/nowe_zapachy_2026_12.js. Nuty: najpierw strona marki, potem autoryzowani sprzedawcy (pole zrodla). Ceny, trwałość, projekcja, sezon, pora i podobne zapachy od właściciela.",
+  "zapachy": [
+    {
+      "id": "p101", "marka": "Mercedes-Benz", "nazwa": "Club Black Eau de Parfum", "plec": "męski",
+      "rodzina_opis": "Drzewno-ambrowa, słodka / wanilia, mirra, bergamotka", "rodzina": "drzewna", "klimat": "slodki, drzewny",
+      "nuty_glowy": "Bergamotka, elemi", "nuty_serca": "Jaśmin, wanilia, piżmo", "nuty_bazy": "Drzewo ambrowe, ambroksan, mirra",
+      "opis": "Wanilia z ciemną, żywiczną mirrą, czyli słodycz, która brzmi męsko i elegancko. Na starcie bergamotka i żywica elemi dodają iskry, w sercu jaśmin łączy się z wanilią i piżmem, a na końcu zostaje drzewo ambrowe z mirrą, ciepłe jak klub przy przyciemnionym świetle. Zapach jest mocny i wyraźny, więc dwa psiknięcia w zupełności wystarczą. Na randkę, wyjście do klubu i chłodne wieczory.",
+      "pora_roku": "Jesień, zima, wiosna", "pora_dnia": "Wieczór", "okazja": "Randka, wyjście, klub, chłodne wieczory",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 60, "cena_20": 110,
+      "podobne_opis": "Montale Chocolate Greedy, Tom Ford Noir Extreme, Tom Ford Tobacco Vanille", "podobne": "p29, p33, p35",
+      "renoma": 1, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Wersja Eau de Parfum (2025) linii Club Black, czarny flakon z czerwonym akcentem. Marka podaje rodzinę drzewno-ambrową, perfumiarze Olivier Cresp, Hamid Merati-Kashani i Fabrice Pellegrin (dla całej linii). Woda toaletowa Club Black ma inne nuty (kadzidło, benzoes), więc nie mylić wersji.",
+      "zrodla": "Nuty ze strony marki (parfums.mercedes-benz.com, opis Eau de Parfum), zgodne z Parfumo. Rok premiery z Parfumo i Scentverdict."
+    },
+    {
+      "id": "p102", "marka": "Maison Crivelli", "nazwa": "Iris Malikhân", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Pudrowo-słodka, skórzana / irys, wanilia, skóra", "rodzina": "słodka", "klimat": "slodki, kwiatowy",
+      "nuty_glowy": "Syrop z czarnej porzeczki, kolendra, galbanum, różowy pieprz", "nuty_serca": "Irys, mastyks, mimoza, cynamon", "nuty_bazy": "Ambra, cyprys, skóra, wanilia",
+      "opis": "Wyobraź sobie, że otwierasz pudełko dobrych pralin. Pudrowy irys spotyka tu kremową wanilię i miękką skórę, a cynamon z różowym pieprzem dodają ciepła, więc słodycz nie robi się mdła. Na starcie czuć jeszcze czarną porzeczkę i zielone galbanum, a w bazie ambrę z cyprysem. Dla każdego, kto lubi słodkie zapachy z charakterem, i świetny pomysł na prezent.",
+      "pora_roku": "Jesień, zima", "pora_dnia": "Wieczór", "okazja": "Randka, wyjście, chłodne wieczory, prezent",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 135, "cena_20": 250,
+      "podobne_opis": "Montale Chocolate Greedy, Tom Ford Noir Extreme, Tom Ford Tobacco Vanille", "podobne": "p29, p33, p35",
+      "renoma": 2, "pewnosc": "Średnia (nuty)",
+      "notatka": "Premiera 2020, perfumiarz Marc Zini. Inspiracja: pola irysów na skraju pustyni (marka). Marka opisuje irys, mastyks, cyprys, mimozę, skórę, ambrę i wanilię; czekolady w składzie nie ma, ale całość bywa odbierana jak praliny.",
+      "zrodla": "Marka (maisoncrivelli.com) podaje nuty opisowo, bez podziału na głowę, serce i bazę; piramida od sprzedawcy (Scento), zgodna z opisem marki. Sezon i pora puste w arkuszu, nasza propozycja. W opisie właściciela była czekolada, której nie ma w nutach: zostało porównanie do pralin."
+    },
+    {
+      "id": "p103", "marka": "Montale", "nazwa": "Aoud Leather", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Skórzano-korzenna / skóra, pieprz, róża, drewno gwajakowe", "rodzina": "skórzana", "klimat": "drzewny, aromatyczny",
+      "nuty_glowy": "Bergamotka, cytryna, gałka muszkatołowa, czarny pieprz, rozmaryn", "nuty_serca": "Róża, fiołek, skóra, cedr", "nuty_bazy": "Drzewo gwajakowe, białe piżmo, mech dębowy",
+      "opis": "Skóra w eleganckim, uniwersalnym wydaniu. Otwarcie z bergamotki, cytryny, czarnego pieprzu i gałki muszkatołowej jest świeże i pikantne, potem róża z fiołkiem wygładzają skórę, a na końcu zostaje kremowe drewno gwajakowe z białym piżmem i mchem dębowym. Przyprawy są tu dobrze wyważone, więc zapach nie przytłacza. Na randkę i eleganckie spotkania, od jesieni do wiosny.",
+      "pora_roku": "Jesień, zima, wiosna", "pora_dnia": "Wieczór", "okazja": "Randka, eleganckie spotkania",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 70, "cena_20": 120,
+      "podobne_opis": "Tom Ford Ombré Leather, Carner Barcelona Cuirs, LV Nouveau Monde", "podobne": "p32, p72, p04",
+      "renoma": 2, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Premiera 2009, złoty flakon z aluminium. Mimo nazwy marka nie podaje oudu w piramidzie; sprzedawcy często podają uproszczoną listę z oudem i szafranem.",
+      "zrodla": "Nuty ze strony marki (montaleparfums.com). Ceny niższe niż pozostałe Montale w sklepie (10 ml 100 zł, 20 ml 170 zł): do potwierdzenia przez właściciela."
+    },
+    {
+      "id": "p104", "marka": "Montale", "nazwa": "Amber & Spices", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Ambrowo-korzenna / przyprawy, róża, sandałowiec", "rodzina": "ambrowa", "klimat": "orientalny, aromatyczny",
+      "nuty_glowy": "Gałka muszkatołowa, szafran, goździk, cytryna", "nuty_serca": "Róża, geranium, oud (agar)", "nuty_bazy": "Sandałowiec, ambra, paczula, piżmo, drzewo gwajakowe",
+      "opis": "Na początku lekko ostry: gałka muszkatołowa, szafran i goździk z odrobiną cytryny. Potem przyprawy się wygładzają, wchodzi róża z geranium, a zapach zmierza w stronę czystej, drzewno-różanej elegancji z ambrą i sandałowcem. Dojrzały, ale nie przytłacza, więc sprawdzi się i za dnia, i wieczorem. Dobry wybór na randkę i eleganckie spotkania w chłodniejsze miesiące.",
+      "pora_roku": "Jesień, zima, wiosna", "pora_dnia": "Dzień i wieczór", "okazja": "Randka, eleganckie spotkania",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 70, "cena_20": 120,
+      "podobne_opis": "Montale Intense Pepper, Dior Sauvage Parfum, Dior Sauvage Elixir", "podobne": "p31, p52, p53",
+      "renoma": 2, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Premiera 2009. Dojrzały, korzenno-różany, bez słodyczy deseru.",
+      "zrodla": "Nuty ze strony marki (montaleparfums.com); część sprzedawców podaje inną, krótszą listę (róża, gałka, oud, kminek, heban). Ceny niższe niż pozostałe Montale w sklepie: do potwierdzenia przez właściciela."
+    },
+    {
+      "id": "p105", "marka": "YSL", "nazwa": "Babycat", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Ambrowo-korzenna, waniliowa / wanilia, zamsz, pieprz, kadzidło", "rodzina": "ambrowa", "klimat": "slodki, orientalny",
+      "nuty_glowy": "Różowy pieprz, czarny pieprz, elemi", "nuty_serca": "Olibanum (kadzidło), szafran", "nuty_bazy": "Wanilia bourbon, cedr, akord zamszu",
+      "opis": "Wanilia bourbon z Madagaskaru otulona aksamitnym zamszem, dla kogoś, kto chce się wyróżnić. Różowy i czarny pieprz dodają ostrości, kadzidło i szafran głębi, a cedr trzyma całość w ryzach, więc słodycz nie robi się ciężka. Zapach wybrzmiewa naturalnie i bardzo długo zostaje na skórze. Dobry balans słodyczy, przypraw i charakteru skóry na randkę i eleganckie spotkania.",
+      "pora_roku": "Jesień, zima, wiosna", "pora_dnia": "Wieczór", "okazja": "Randka, eleganckie spotkania",
+      "trwalosc": 5, "projekcja": 4.5, "cena_10": 185, "cena_20": 350,
+      "podobne_opis": "Bohoboco Vanilla Black Pepper, Atkinsons Shine Despite Everything, Montale Chocolate Greedy", "podobne": "p100, p95, p29",
+      "renoma": 2, "pewnosc": "Średnia (nuty)",
+      "notatka": "Le Vestiaire des Parfums, premiera 2022, woda perfumowana. Kanciasty flakon z przezroczystego szkła i ozdobną nakrętką nawiązującą do smokingu YSL.",
+      "zrodla": "Strona YSL blokuje pobieranie (403); nuty od autoryzowanego sprzedawcy (John Lewis), zgodne z opisem Selfridges (wanilia bourbon, pieprz, zamsz). Zdjęcie flakonu do dostarczenia przez właściciela."
+    },
+    {
+      "id": "p106", "marka": "Nishane", "nazwa": "Ani X", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Cytrusowo-owocowa, korzenna / bergamotka, melon, imbir, wanilia", "rodzina": "cytrusowa", "klimat": "cytrusowy, slodki",
+      "nuty_glowy": "Bergamotka, niebieski imbir, melon miodowy", "nuty_serca": "Pąki czarnej porzeczki, lawenda, róża turecka", "nuty_bazy": "Ambra szara, drzewo kaszmirowe, wanilia",
+      "opis": "Soczysty start z bergamotki, niebieskiego imbiru i miodowego melona orzeźwia jak schłodzony owoc. Pod spodem czarna porzeczka, lawenda i róża turecka, a na końcu miękka wanilia z ambrą i drewnem kaszmirowym, ciepła, ale lekka. To świeższa odsłona słynnego Ani, w której wanilia gra drugie skrzypce. Zapach dla każdego, na każdą porę roku i każdą okazję.",
+      "pora_roku": "Cały rok", "pora_dnia": "Dzień i wieczór", "okazja": "Codzienność, biuro, randka, wyjście",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 90, "cena_20": 160,
+      "podobne_opis": "Creed Aventus, Versace Eros Parfum", "podobne": "p11, p55",
+      "renoma": 2, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Ekstrakt perfum z kolekcji X na dziesięciolecie marki (2023), perfumiarka Cécile Zarokian. Świeższa, bardziej cytrusowa wersja Ani.",
+      "zrodla": "Nuty ze strony marki (nishane.com). Sprzedawcy (np. Harrods) podają dłuższą listę: także cytrynę, nuty wodne, kardamon, różowy pieprz, szałwię, jabłko, paczulę i sandałowiec; w opisie tylko nuty marki."
+    },
+    {
+      "id": "p107", "marka": "Eight & Bob", "nazwa": "Egypt", "plec": "męski",
+      "rodzina_opis": "Aromatyczno-korzenna, drzewna / lawenda, kardamon, skóra, sandałowiec", "rodzina": "aromatyczna", "klimat": "aromatyczny, drzewny",
+      "nuty_glowy": "Lawenda, cytryna, mech", "nuty_serca": "Kardamon, gałka muszkatołowa", "nuty_bazy": "Skóra, paczula, sandałowiec",
+      "opis": "Świeży, dojrzały i męski. Zapach powstał z fascynacji starożytnym Egiptem i przywołuje targ pełen przypraw: lawenda i cytryna na starcie, kardamon z gałką muszkatołową w sercu, a na końcu skóra, paczula i kremowy sandałowiec. Ciepły i elegancki, ale nie ciężki, więc pasuje na każdą porę roku. Zostawia zmysłowy, wyraźny ślad.",
+      "pora_roku": "Cały rok", "pora_dnia": "Dzień i wieczór", "okazja": "Codzienność, biuro, wyjście",
+      "trwalosc": 4, "projekcja": 3.5, "cena_10": 65, "cena_20": 110,
+      "podobne_opis": "Dior Sauvage Elixir, YSL Y Parfum", "podobne": "p53, p63",
+      "renoma": 1, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Według marki Albert Fouquet stworzył go po podróży do Egiptu w 1935 roku. Woda perfumowana.",
+      "zrodla": "Nuty ze strony marki (eightandbob.com). W opisie właściciela był imbir, którego marka nie podaje: zastąpiony kardamonem i gałką muszkatołową."
+    },
+    {
+      "id": "p108", "marka": "Xerjoff", "nazwa": "Alexandria II", "plec": "męski",
+      "rodzina_opis": "Drzewno-orientalna / oud, róża, lawenda, wanilia", "rodzina": "drzewna", "klimat": "orientalny, drzewny",
+      "nuty_glowy": "Jabłko, cynamon, lawenda, drzewo różane", "nuty_serca": "Cedr, konwalia, róża bułgarska", "nuty_bazy": "Ambra, oud laotański, piżmo, sandałowiec, wanilia",
+      "opis": "Ikona linii Oud Stars, inspirowana Aleksandrią, w której od wieków spotykały się kultury Wschodu i Zachodu. Otwiera się jabłkiem, lawendą, cynamonem i drzewem różanym, w sercu ma bułgarską różę z cedrem i konwalią, a w bazie oud laotański z ambrą, sandałowcem, piżmem i wanilią. Bogaty i głęboki, a przy tym gładki jak na zapach z oudem. Na ważne wieczory, kolacje i okazje formalne.",
+      "pora_roku": "Cały rok", "pora_dnia": "Dzień i wieczór", "okazja": "Okazje formalne, kolacja, wyjście",
+      "trwalosc": 4, "projekcja": 4, "cena_10": 165, "cena_20": 310,
+      "podobne_opis": "YSL Y Parfum, Tom Ford Oud Wood, Parfums de Marly Layton, Tom Ford Bois Pacifique, Essential Parfums Bois Impérial, Parfums de Marly Pegasus Exclusif, Hugo Boss Bottled Elixir", "podobne": "p63, p75, p36, p44, p76, p59",
+      "renoma": 3, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Linia Oud Stars (parfum), marka oznacza go jako ikonę i bestseller. Marka sprzedaje go jako unisex, właściciel prowadzi go jako zapach męski. Oud Wood w podobnych jest niedostępny, więc strona go nie pokazuje.",
+      "zrodla": "Nuty ze strony marki (xerjoff.com). W opisie właściciela był różowy pieprz, którego marka nie podaje: zastąpiony jabłkiem i drzewem różanym."
+    },
+    {
+      "id": "p109", "marka": "Mancera", "nazwa": "Aoud Exclusif", "plec": "unisex (dla obu)",
+      "rodzina_opis": "Orientalno-drzewna, korzenna / oud, szafran, róża, skóra", "rodzina": "orientalna", "klimat": "orientalny, drzewny",
+      "nuty_glowy": "Szafran, kmin rzymski, pieprz, labdanum", "nuty_serca": "Róża bułgarska, fiołek, liście paczuli", "nuty_bazy": "Skóra, oud nepalski, ambra, wanilia, białe piżmo",
+      "opis": "Oud dla kogoś, kto lubi, gdy zapach mówi pierwszy. Na starcie wybuch przypraw z szafranem i pieprzem, w sercu róża, fiołek i liście paczuli, a w bazie oud ze skórą, ambrą, wanilią i białym piżmem. Bardzo mocny i trwały, więc jedno, dwa psiknięcia w zupełności wystarczą. Na jesienne i zimowe wieczory, randki i wyjścia, kiedy chcesz, żeby zapamiętano Cię po zapachu.",
+      "pora_roku": "Jesień, zima", "pora_dnia": "Wieczór", "okazja": "Randka, wyjście, klub, chłodne wieczory",
+      "trwalosc": 5, "projekcja": 5, "cena_10": 70, "cena_20": 120,
+      "podobne_opis": "Pana Dora Opuluxe, Tom Ford Ébène Fumé, Hugo Boss Bottled Absolu, Hugo Boss Bottled Elixir", "podobne": "p110, p38, p60, p59",
+      "renoma": 2, "pewnosc": "Średnia (głowa) / Wysoka (serce, baza)",
+      "notatka": "Premiera 2018, woda perfumowana 120 ml. Bardzo mocny: dawkować oszczędnie.",
+      "zrodla": "Serce i baza ze strony marki (manceraparfums.com); marka opisuje głowę jako „eksplozję przypraw”, konkretne przyprawy od sprzedawców (Scento, Escentual). Opis w arkuszu był pusty. Ceny niższe niż pozostałe Mancera w sklepie (10 ml 110 zł, 20 ml 170 zł): do potwierdzenia przez właściciela."
+    },
+    {
+      "id": "p110", "marka": "Pana Dora", "nazwa": "Opuluxe", "plec": "unisex (bardziej męski)",
+      "rodzina_opis": "Orientalno-drzewna, korzenna / szafran, osmantus, zamsz, sandałowiec", "rodzina": "orientalna", "klimat": "orientalny, aromatyczny",
+      "nuty_glowy": "Szafran, bazylia, wetyweria, szałwia muszkatołowa, mirra, kolendra, brazylijskie drzewo różane", "nuty_serca": "Osmantus, cynamon, tymianek, goździk", "nuty_bazy": "Nuty mineralne, zamsz, piżmo, pieprz timut, benzoes, mech dębowy, kastoreum, sandałowiec",
+      "opis": "Szafran, bazylia i szałwia otwierają ten zapach z pewnością siebie, a mirra, kolendra i drzewo różane dodają mu egzotycznego ciepła. W sercu osmantus o morelowym odcieniu, cynamon i tymianek, a w bazie zamsz, nuty mineralne, sandałowiec i kastoreum, które zostawiają skórzany, kremowy ślad. Mocny, dojrzały i elegancki. Na randkę i eleganckie spotkania, kiedy chcesz pachnieć szlachetnie i pewnie.",
+      "pora_roku": "Jesień, zima, wiosna", "pora_dnia": "Wieczór", "okazja": "Randka, eleganckie spotkania",
+      "trwalosc": 4.5, "projekcja": 4.5, "cena_10": 220, "cena_20": 400,
+      "podobne_opis": "Marc-Antoine Barrois Ganymede, New Notes Akigala Mandarino, Mancera Aoud Exclusif", "podobne": "p39, p73, p109",
+      "renoma": 1, "pewnosc": "Wysoka (nuty)",
+      "notatka": "Szwedzka marka Pana Dora, premiera 2024. Flakon z nakrętką w kształcie głowy jelenia. Marka kieruje go do mężczyzn, w arkuszu właściciela unisex, stąd unisex bardziej męski.",
+      "zrodla": "Nuty ze strony marki (panadora.se), zgodne z Breuninger i Niche Beauty (u nich ekstrakt, u marki woda perfumowana). W arkuszu rodzina z „agarowym”, ale oudu w nutach nie ma. Opis w arkuszu był pusty."
+    }
+  ]
+}

@@ -3,12 +3,15 @@
    („kwiat pomarańczy”, „skórka pomarańczowa”, „piżmo cedrowe”, „drewno ambrowe”) stoją przed ogólnymi.
    Nuta bez dopasowania (np. davana, ylang-ylang, heliotrop) wyświetla się jako sam tekst. Pliki: img/nuty/{slug}.webp.
    Listopad 2026 (decyzja 106): nowe miniatury dla nut, które dostawały cudze zdjęcie (truskawka kawę, karmel miód, mango marakuję,
-   figa śliwkę, sosna i jałowiec cedr, osmantus, piwonia i bez konwalię) albo nie miały żadnego (fiołek, gruszka, herbata, migdał). */
+   figa śliwkę, sosna i jałowiec cedr, osmantus, piwonia i bez konwalię) albo nie miały żadnego (fiołek, gruszka, herbata, migdał).
+   Grudzień 2026 (decyzja 122): melon (melon miodowy dostawał miód), goździk i cyprys; benzoes jak benzoina. */
 (function (root) {
   'use strict';
 
   var REGULY = [
     // przed ogólnymi regułami, które by je przechwyciły („kaw” w truskawce, „róż” w pieprzu różowym i drzewie różanym)
+    // grudzień 2026 (decyzja 122): melon miodowy to melon, nie miód
+    ['melon', 'melon'], ['goździk', 'gozdzik'], ['cyprys', 'cyprys'],
     ['truskaw', 'truskawka'], ['różowy pieprz', 'rozowy-pieprz'], ['pieprz różow', 'rozowy-pieprz'], ['drzewo róż', 'drewno'], ['drewno róż', 'drewno'],
     ['kwiat pomarańcz', 'kwiat-pomaranczy'], ['neroli', 'kwiat-pomaranczy'], ['petitgrain', 'kwiat-pomaranczy'],
     ['skórka pomarańcz', 'pomarancza'], ['kwiat tytoni', 'tyton'], ['liść tytoni', 'tyton'], ['tytoń', 'tyton'],
@@ -22,7 +25,7 @@
     ['sosn', 'sosna'], ['jodł', 'sosna'], ['igliw', 'sosna'],
     ['oud', 'oud'], ['agar', 'oud'],
     ['kadzid', 'kadzidlo'], ['olibanum', 'kadzidlo'], ['elemi', 'kadzidlo'],
-    ['benzoin', 'zywice'], ['labdanum', 'zywice'], ['cistus', 'zywice'], ['opoponax', 'zywice'], ['żywic', 'zywice'], ['liquidambar', 'zywice'],
+    ['benzoin', 'zywice'], ['benzoes', 'zywice'], ['labdanum', 'zywice'], ['cistus', 'zywice'], ['opoponax', 'zywice'], ['żywic', 'zywice'], ['liquidambar', 'zywice'],
     ['mirr', 'zywice'], ['galbanum', 'zywice'], ['balsam', 'zywice'], ['mastyks', 'zywice'],
     ['ambr', 'ambra'], ['ambergris', 'ambra'], ['bursztyn', 'ambra'],
     ['paczul', 'paczula'],
@@ -78,7 +81,7 @@
     'osmanthus': 'osmantus', 'piwonia': 'piwonia', 'magnolia': 'magnolia', 'mimoza': 'mimoza', 'bez': 'bez',
     'konwalia': 'konwalia', 'galka': 'gałka muszkatołowa', 'kolendra': 'kolendra', 'kurkuma': 'kurkuma',
     'fiolek': 'fiołek', 'gruszka': 'gruszka', 'herbata': 'herbata', 'orchidea': 'orchidea', 'migdal': 'migdał',
-    'orzechy': 'orzechy', 'koniak': 'koniak'
+    'orzechy': 'orzechy', 'koniak': 'koniak', 'melon': 'melon', 'gozdzik': 'goździk', 'cyprys': 'cyprys'
   };
 
   function slug(note) {
